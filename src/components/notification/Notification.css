@@ -1,0 +1,160 @@
+/* ARQUIVO: src/components/notification/Notification.css */
+
+/* Container posicionado no canto superior direito */
+.notification-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    /* Permite clicar através da área vazia do container */
+}
+
+/* O Card da Notificação (Toast) */
+.notification-toast {
+    pointer-events: auto;
+    /* Reativa cliques no card */
+    width: 340px;
+    background: rgba(15, 16, 20, 0.9);
+    /* Fundo escuro profundo */
+    backdrop-filter: blur(12px);
+    /* Efeito de vidro */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left-width: 4px;
+    /* Indicador colorido lateral */
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: notificationSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Estado de saída (fechamento) */
+.notification-toast.closing {
+    animation: notificationFadeOut 0.3s ease-in forwards;
+}
+
+/* Variantes de Tipo (Cores) */
+.notification-toast.success {
+    border-left-color: #10b981;
+}
+
+/* Emerald */
+.notification-toast.error {
+    border-left-color: #ef4444;
+}
+
+/* Red */
+.notification-toast.warning {
+    border-left-color: #ca8a04;
+}
+
+/* CineVEO Gold */
+.notification-toast.info {
+    border-left-color: #3b82f6;
+}
+
+/* Blue */
+
+/* Ícone */
+.notification-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.notification-toast.success .notification-icon {
+    color: #10b981;
+}
+
+.notification-toast.error .notification-icon {
+    color: #ef4444;
+}
+
+.notification-toast.warning .notification-icon {
+    color: #ca8a04;
+}
+
+.notification-toast.info .notification-icon {
+    color: #3b82f6;
+}
+
+/* Conteúdo de Texto */
+.notification-content {
+    flex: 1;
+    min-width: 0;
+    /* Previne quebra de layout com textos longos */
+}
+
+.notification-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.notification-message {
+    font-size: 13px;
+    color: #9ca3af;
+    /* Cinza suave para leitura */
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Botão de Fechar */
+.notification-close {
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 4px;
+    margin: -4px -4px 0 0;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-close:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Animações Keyframes */
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes notificationFadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}

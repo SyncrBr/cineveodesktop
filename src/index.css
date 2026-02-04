@@ -1,0 +1,36 @@
+/* c:\Users\rafae\cineveodesktop\src\index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variáveis CSS para uso fora do Tailwind se necessário */
+:root {
+  --cineveo-main: #141414;
+  --cineveo-deep: #0f1014;
+  --cineveo-modal: #1a1a1a;
+  --cineveo-gold: #ca8a04;
+  --cineveo-bright: #eab308;
+  --cineveo-white: #FFFFFF;
+  --cineveo-gray: #9ca3af;
+}
+
+body {
+  @apply bg-cineveo-main text-cineveo-white font-sans antialiased;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Exemplo de classe utilitária personalizada */
+.btn-cineveo {
+  @apply bg-cineveo-gold text-cineveo-white font-bold py-2 px-4 rounded hover:bg-cineveo-bright transition-colors duration-300;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}

@@ -1,0 +1,225 @@
+/* ARQUIVO: src/pages/Login.css */
+
+/* Container Principal que ocupa toda a tela */
+.login-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Overlay sutil (Vignette) para destacar o centro sem esconder o wallpaper */
+.login-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.85) 100%);
+    z-index: 1;
+    /* Removido o backdrop-filter global para manter a nitidez da imagem 4K */
+}
+
+/* Container centralizado do formulário */
+.login-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+    /* Mais estreito para um visual mais elegante */
+    padding: 20px;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cartão com efeito de vidro (Glassmorphism) Limpo */
+.login-card {
+    background: rgba(10, 12, 16, 0.75);
+    /* Fundo escuro e translúcido */
+    backdrop-filter: blur(24px);
+    /* Blur forte apenas DENTRO do card para leitura */
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Borda sutil */
+    border-radius: 24px;
+    padding: 48px 36px;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+    /* Sombra suave */
+}
+
+/* Cabeçalho do Login */
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    height: 48px;
+    margin-bottom: 20px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(202, 138, 4, 0.2));
+}
+
+.login-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cineveo-white, #fff);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.01em;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: var(--cineveo-gray, #9ca3af);
+    margin: 0;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+/* Estilos do Formulário */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cineveo-gold, #ca8a04);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    margin-left: 4px;
+    opacity: 0.9;
+}
+
+.input-wrapper {
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--cineveo-gold, #ca8a04);
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    /* Input mais escuro para contraste */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 14px 16px 14px 48px;
+    /* Espaço para o ícone */
+    color: #fff;
+    font-size: 14px;
+    font-family: monospace;
+    /* Fonte mono para o token */
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--cineveo-gold, #ca8a04);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.2);
+    /* Glow muito sutil */
+}
+
+.input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Botão de Ação */
+.login-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--cineveo-gold, #ca8a04);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(202, 138, 4, 0.2);
+}
+
+/* Efeitos Hover e Active do Botão */
+.login-button:hover:not(:disabled) {
+    background: #eab308;
+    /* Tom ligeiramente mais claro no hover */
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(202, 138, 4, 0.3);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(202, 138, 4, 0.2);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+/* Rodapé */
+.login-footer {
+    margin-top: 32px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
+}
+
+.login-footer p {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    margin: 0;
+}
+
+/* Animações */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
